@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>オフィス飯大賞 2026</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--yellow:#ffc91f;--ink:#241a12;--red:#d4261c;--sub:#65574a;--line:#d9d2c8;--disp:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--yellow);color:var(--ink);font:500 16px/1.55 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1457c8;outline-offset:2px}
+header,main{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-block:28px 22px}
+h1{font:400 clamp(32px,5.4vw,52px)/1.05 var(--disp);margin:0}
+header p{margin:8px 0 0;font-weight:700}
+nav{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+nav button{border:0;background:none;min-height:44px;padding:0 20px;font-weight:900}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+#vote{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start;padding-bottom:40px}
+.machine,#ranks{background:#fff;border-radius:14px;padding:clamp(14px,2vw,24px)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin-bottom:14px}
+input,select{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:8px;background:#fff;padding:0 12px;font-size:16px}
+#shops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+#shops li{display:flex;flex-direction:column}
+.shop{flex:1;position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;border:0;border-radius:8px;padding:12px 14px;background:var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c),#000 28%)}
+.shop:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--c),#000 28%)}
+.shop b{font-weight:900;line-height:1.35}
+.shop small{font-size:13.5px;line-height:1.45}
+.shop .meta{margin-top:auto;padding-top:4px;font-weight:700}
+.shop[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 4px 0 #86150f}
+.shop .at{font:400 24px/1 var(--disp)}
+#shops a{align-self:start;color:var(--sub);font-size:13.5px;padding:10px 2px 8px}
+#none{margin:24px 0;text-align:center}
+#tray{position:sticky;top:16px;background:var(--ink);color:#fff;border-radius:14px;padding:18px}
+#tray h2{font:400 20px/1.3 var(--disp);margin:0 0 12px}
+#slots{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#slots li{display:flex;align-items:center;gap:8px;min-height:66px;border-radius:4px;padding:8px 6px 8px 12px;background:#fff;color:var(--ink);
+ -webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 97%,#000) 0/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 97%,#000) 100%/51% 100% no-repeat;
+ mask:radial-gradient(circle 6px at 0 50%,#0000 97%,#000) 0/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 97%,#000) 100%/51% 100% no-repeat}
+#slots li.empty{background:#5b4d41;color:#fff}
+#slots .r{font:400 19px/1 var(--disp);flex:none;width:44px}
+#slots .n{flex:1;font-weight:700;font-size:15px;line-height:1.35}
+#slots button{flex:none;width:40px;height:44px;border:0;background:none;font-size:18px;font-weight:900;border-radius:6px}
+#slots button:hover{background:#eee6da}
+form{margin-top:16px;display:grid;gap:8px}
+label{font-weight:700;font-size:14.5px}
+#name,#word{color:var(--ink)}
+#hint{font-size:13.5px;margin:0;color:#e6dccf}
+.go{min-height:52px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:900;font-size:17px}
+.go:disabled{background:#5b4d41;color:#d8ccbf;cursor:not-allowed}
+#msg{margin:0;font-weight:700;font-size:14.5px}#msg:empty{display:none}
+#results{padding-bottom:48px}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 24px;margin-bottom:14px}
+.sum h2{font:400 clamp(22px,3vw,30px)/1.2 var(--disp);margin:0}.sum p{margin:0;font-weight:700}
+#ranks ol{list-style:none;margin:0;padding:0}
+#ranks li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+#ranks li:first-child{border:0}
+.rk{font:400 22px/1 var(--disp)}
+.nm{font-weight:900;font-size:17px;line-height:1.35}
+.pt{font:400 20px/1 var(--disp)}
+.bar{grid-column:2/4;height:14px;margin:6px 0 4px;background:#f1ece4}.bar i{display:block;height:100%;background:var(--ink)}
+.ct{grid-column:2/4;font-size:14px;color:var(--sub);font-weight:700}
+.top .rk{font-size:30px;color:var(--red)}.top .nm{font-size:clamp(20px,2.6vw,26px)}.top .pt{font-size:28px}.top .bar{height:24px}.top .bar i{background:var(--red)}
+.blank{text-align:center;padding:48px 8px}.blank p{margin:0 0 18px;font-weight:700;font-size:18px}.blank .go{padding:0 28px}
+@media(max-width:860px){
+ #vote{grid-template-columns:minmax(0,1fr);padding-bottom:260px}
+ #tray{position:fixed;inset:auto 0 0;border-radius:14px 14px 0 0;padding:12px 16px;z-index:2;max-height:75vh;overflow:auto}
+ #tray h2{display:none}
+ #slots{gap:6px}#slots li{min-height:46px;padding-block:0}
+ #tray:not(.full) form{display:none}#tray.full form{margin-top:10px}
+ #tray.full{box-shadow:0 -6px 24px #0004}
+}
+@media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}#shops{grid-template-columns:minmax(0,1fr)}nav{width:100%}nav button{flex:1}#ranks li{grid-template-columns:54px minmax(0,1fr) auto;gap:2px 8px}.top .rk{font-size:24px}}
+</style></head><body>
+<header>
+ <div><h1>オフィス飯大賞 2026</h1><p>今年いちばんのランチを、1位から3位まで選んで投票してください。</p></div>
+ <nav><button id="tabVote" aria-pressed="true">投票する</button><button id="tabResults" aria-pressed="false">結果を見る</button></nav>
+</header>
+<main>
+ <section id="vote">
+  <div class="machine">
+   <div class="tools"><input id="q" type="search" placeholder="店名や料理で探す" aria-label="店名や料理で探す"><select id="genre" aria-label="ジャンル"></select></div>
+   <ul id="shops"></ul>
+   <p id="none" hidden>当てはまるお店がありません。</p>
+  </div>
+  <aside id="tray">
+   <h2>あなたの3店</h2>
+   <ol id="slots"></ol>
+   <form id="form">
+    <label for="name">お名前</label>
+    <input id="name" maxlength="30" autocomplete="name" required>
+    <label for="word">合言葉</label>
+    <input id="word" maxlength="40" autocomplete="off" autocapitalize="none" required>
+    <p id="hint">お名前は二重投票を防ぐために使います。主催者だけが確認でき、結果画面には表示されません。</p>
+    <button class="go" id="send" disabled>投票する</button>
+    <p id="msg" role="status"></p>
+   </form>
+  </aside>
+ </section>
+ <section id="results" hidden>
+  <div class="sum"><h2 id="state">ただいまの順位</h2><p id="total"></p></div>
+  <div id="ranks" aria-live="polite"></div>
+ </section>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const COLORS={'ラーメン':'#ffd9a0','そば・うどん':'#e9dfc9','カレー':'#ffe37a','中華・アジア':'#ffc9b8','洋食・肉':'#f3cfc4','和食・魚':'#c9e2ee','スイーツ':'#f8d3e2'};
+const norm=s=>s.normalize('NFKC').toLowerCase();
+const API=window.VOTE_API||'',KEY='office-meshi-2026',POINTS=[3,2,1];
+let shops=[],byId={},picks=[null,null,null],voted=false,busy=false,timer;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{}};
+if(!saved.voter){saved.voter='v'+[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');keep();}
+
+// 投票は text/plain で送る（Apps Script は CORS の事前確認に応答できないため）
+async function api(body){
+ if(!API)throw Object.assign(new Error('投票の受付を準備しています。'),{shown:true});
+ const r=await fetch(API,body&&{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+ const d=await r.json();
+ if(d.error)throw Object.assign(new Error(d.error),{shown:true});
+ return d;
+}
+const failText=e=>e.shown?e.message:'通信できませんでした。時間をおいて、もう一度お試しください。';
+
+function drawShops(){
+ const q=norm($('q').value.trim()),g=$('genre').value;
+ const list=shops.filter(s=>(!g||s.genre===g)&&norm(s.name+s.genre+s.note).includes(q));
+ $('shops').innerHTML=list.map(s=>`<li style="--c:${COLORS[s.genre]||'#eee'}"><button class="shop" data-id="${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.note)}</small><small class="meta">${esc([s.genre,s.price].filter(Boolean).join('　'))}</small></button><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+' 千代田区')}" target="_blank" rel="noopener" aria-label="${esc(s.name)}の地図">地図を見る</a></li>`).join('');
+ $('none').hidden=list.length>0;
+ mark();
+}
+function mark(){
+ for(const b of document.querySelectorAll('.shop')){
+  const i=picks.indexOf(b.dataset.id);
+  b.setAttribute('aria-pressed',i>=0);
+  b.querySelector('.at')?.remove();
+  if(i>=0)b.insertAdjacentHTML('afterbegin',`<span class="at">${i+1}位</span>`);
+ }
+}
+function drawTray(){
+ $('slots').innerHTML=picks.map((id,i)=>id
+  ?`<li><span class="r">${i+1}位</span><span class="n">${esc(byId[id].name)}</span>${i?`<button data-up="${i}" aria-label="${esc(byId[id].name)}の順位を上げる">↑</button>`:''}<button data-del="${i}" aria-label="${esc(byId[id].name)}を外す">×</button></li>`
+  :`<li class="empty"><span class="r">${i+1}位</span><span class="n">お店を選んでください</span></li>`).join('');
+ const full=picks.every(Boolean);
+ $('tray').classList.toggle('full',full);
+ $('send').disabled=!full||busy;
+ $('send').textContent=busy?'送信しています…':voted?'投票内容を更新する':'投票する';
+ mark();
+}
+$('shops').onclick=e=>{
+ const b=e.target.closest('.shop');if(!b)return;
+ const at=picks.indexOf(b.dataset.id),free=picks.indexOf(null);
+ $('msg').textContent='';
+ if(at>=0)picks[at]=null;
+ else if(free>=0)picks[free]=b.dataset.id;
+ else $('msg').textContent='3店選択済みです。入れ替えるには、先に1店外してください。';
+ drawTray();
+};
+$('slots').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del)picks[b.dataset.del]=null;
+ else{const i=+b.dataset.up;[picks[i-1],picks[i]]=[picks[i],picks[i-1]];}
+ $('msg').textContent='';drawTray();
+};
+$('q').oninput=$('genre').onchange=drawShops;
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(busy||!picks.every(Boolean))return;
+ busy=true;$('msg').textContent='';drawTray();
+ const vote={name:$('name').value,word:$('word').value,picks:[...picks]};
+ try{await api({voter:saved.voter,...vote});voted=true;Object.assign(saved,vote);keep();location.hash='results';}
+ catch(x){$('msg').textContent=failText(x);}
+ busy=false;drawTray();
+};
+
+// 同点なら1位票、次に2位票の多い順。それも同じなら同順位。
+function rank(counts){
+ const rows=Object.entries(counts).filter(([id])=>byId[id]).map(([id,c])=>({id,counts:c,points:c.reduce((t,n,i)=>t+n*POINTS[i],0)}));
+ const cmp=(a,b)=>b.points-a.points||b.counts[0]-a.counts[0]||b.counts[1]-a.counts[1];
+ rows.sort((a,b)=>cmp(a,b)||a.id.localeCompare(b.id));
+ rows.forEach((r,i)=>r.rank=i&&!cmp(rows[i-1],r)?rows[i-1].rank:i+1);
+ return rows;
+}
+async function drawResults(){
+ let d;try{d=await api();}catch(x){$('total').textContent=failText(x);return;}
+ $('state').textContent=d.open?'ただいまの順位':'最終結果';
+ $('total').textContent=`投票した人 ${d.voters}人　1位3点・2位2点・3位1点`;
+ const ranking=rank(d.counts),max=ranking[0]?.points;
+ $('ranks').innerHTML=max?`<ol>${ranking.map(r=>`<li class="${r.rank<=3?'top':''}"><span class="rk">${r.rank}位</span><span class="nm">${esc(byId[r.id].name)}</span><span class="pt">${r.points}点</span><span class="bar"><i style="width:${r.points/max*100}%"></i></span><span class="ct">${r.counts.map((c,i)=>c?`${i+1}位に${c}人`:'').filter(Boolean).join('、')}</span></li>`).join('')}</ol>`
+  :'<div class="blank"><p>まだ投票がありません。最初の1票をお待ちしています。</p><button class="go" id="first">投票する</button></div>';
+ if($('first'))$('first').onclick=()=>location.hash='vote';
+}
+function route(){
+ const res=location.hash==='#results';
+ $('vote').hidden=res;$('results').hidden=!res;
+ $('tabVote').setAttribute('aria-pressed',!res);$('tabResults').setAttribute('aria-pressed',res);
+ clearInterval(timer);scrollTo(0,0);
+ if(res){$('total').textContent='読み込んでいます…';drawResults();timer=setInterval(()=>document.hidden||drawResults(),30000);}
+}
+$('tabVote').onclick=()=>location.hash='vote';
+$('tabResults').onclick=()=>location.hash='results';
+addEventListener('hashchange',route);
+
+(async()=>{
+ try{
+  const s=await (await fetch('shops.json')).json();
+  shops=s;byId=Object.fromEntries(s.map(x=>[x.id,x]));
+  $('genre').innerHTML=`<option value="">すべて（${s.length}店）</option>`+Object.keys(COLORS).map(g=>`<option value="${g}">${g}（${s.filter(x=>x.genre===g).length}）</option>`).join('');
+  if(saved.picks){voted=true;picks=saved.picks.map(p=>byId[p]?p:null);$('name').value=saved.name;$('word').value=saved.word;}
+  if(!API)$('msg').textContent='投票の受付を準備しています。';
+  drawShops();drawTray();route();
+ }catch(x){$('none').textContent=failText(x);$('none').hidden=false;}
+})();
+}
+</script></body></html>
