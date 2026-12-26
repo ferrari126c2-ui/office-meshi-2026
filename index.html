@@ -65,6 +65,10 @@ label{font-weight:700;font-size:14.5px}
 .bar{grid-column:2/4;height:14px;margin:6px 0 4px;background:#f1ece4}.bar i{display:block;height:100%;background:var(--ink)}
 .ct{grid-column:2/4;font-size:14px;color:var(--sub);font-weight:700}
 .top .rk{font-size:30px;color:var(--red)}.top .nm{font-size:clamp(20px,2.6vw,26px)}.top .pt{font-size:28px}.top .bar{height:24px}.top .bar i{background:var(--red)}
+#who{margin-top:32px}#who h2{font:400 clamp(22px,3vw,30px)/1.2 var(--disp);margin:0 0 14px}
+#who table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border-radius:14px}
+#who th,#who td{padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+#who thead th{font-weight:900}#who tbody tr{border-top:1px solid var(--line)}#who tbody th{font-weight:900}
 .blank{text-align:center;padding:48px 8px}.blank p{margin:0 0 18px;font-weight:700;font-size:18px}.blank .go{padding:0 28px}
 @media(max-width:860px){
  #vote{grid-template-columns:minmax(0,1fr);padding-bottom:260px}
@@ -74,7 +78,9 @@ label{font-weight:700;font-size:14.5px}
  #tray:not(.full) form{display:none}#tray.full form{margin-top:10px}
  #tray.full{box-shadow:0 -6px 24px #0004}
 }
-@media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}#shops{grid-template-columns:minmax(0,1fr)}nav{width:100%}nav button{flex:1}#ranks li{grid-template-columns:54px minmax(0,1fr) auto;gap:2px 8px}.top .rk{font-size:24px}}
+@media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}#shops{grid-template-columns:minmax(0,1fr)}nav{width:100%}nav button{flex:1}#ranks li{grid-template-columns:54px minmax(0,1fr) auto;gap:2px 8px}.top .rk{font-size:24px}
+ #who thead{display:none}#who table,#who tbody{display:block}#who tr{display:block;padding:12px 14px}#who tbody tr:first-child{border:0}#who tbody th,#who td{display:block;padding:2px 0}#who tbody th{font-size:17px}
+ #who td{padding-left:48px;position:relative}#who td::before{content:attr(data-r);position:absolute;left:0;font-weight:900;color:var(--red)}}
 </style></head><body>
 <header>
  <div><h1>オフィス飯大賞 2026</h1><p>今年いちばんのランチを、1位から3位まで選んで投票してください。</p></div>
@@ -93,7 +99,7 @@ label{font-weight:700;font-size:14.5px}
    <form id="form">
     <label for="name">お名前</label>
     <input id="name" maxlength="30" autocomplete="name" required>
-    <p id="hint">お名前は二重投票を防ぐために使います。主催者だけが確認でき、結果画面には表示されません。</p>
+    <p id="hint">お名前と投票内容は、結果ページに表示されます。</p>
     <button class="go" id="send" disabled>投票する</button>
     <p id="msg" role="status"></p>
    </form>
@@ -102,6 +108,10 @@ label{font-weight:700;font-size:14.5px}
  <section id="results" hidden>
   <div class="sum"><h2 id="state">ただいまの順位</h2><p id="total"></p></div>
   <div id="ranks" aria-live="polite"></div>
+  <div id="who" hidden>
+   <h2>みんなの投票</h2>
+   <table><thead><tr><th>お名前</th><th>1位</th><th>2位</th><th>3位</th></tr></thead><tbody id="ballots"></tbody></table>
+  </div>
  </section>
 </main>
 <script src="config.js"></script>
@@ -192,6 +202,9 @@ async function drawResults(){
  const ranking=rank(d.counts),max=ranking[0]?.points;
  $('ranks').innerHTML=max?`<ol>${ranking.map(r=>`<li class="${r.rank<=3?'top':''}"><span class="rk">${r.rank}位</span><span class="nm">${esc(byId[r.id].name)}</span><span class="pt">${r.points}点</span><span class="bar"><i style="width:${r.points/max*100}%"></i></span><span class="ct">${r.counts.map((c,i)=>c?`${i+1}位に${c}人`:'').filter(Boolean).join('、')}</span></li>`).join('')}</ol>`
   :'<div class="blank"><p>まだ投票がありません。最初の1票をお待ちしています。</p><button class="go" id="first">投票する</button></div>';
+ const votes=d.votes||[];
+ $('who').hidden=!votes.length;
+ $('ballots').innerHTML=votes.map(v=>`<tr><th scope="row">${esc(v.name)}</th>${v.picks.map((p,i)=>`<td data-r="${i+1}位">${esc(byId[p]?.name||'（一覧にないお店）')}</td>`).join('')}</tr>`).join('');
  if($('first'))$('first').onclick=()=>location.hash='vote';
 }
 function route(){
