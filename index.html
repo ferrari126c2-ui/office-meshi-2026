@@ -48,7 +48,7 @@ input,select{width:100%;min-height:46px;border:2px solid var(--ink);border-radiu
 #slots button:hover{background:#eee6da}
 form{margin-top:16px;display:grid;gap:8px}
 label{font-weight:700;font-size:14.5px}
-#name,#word{color:var(--ink)}
+#name{color:var(--ink)}
 #hint{font-size:13.5px;margin:0;color:#e6dccf}
 .go{min-height:52px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:900;font-size:17px}
 .go:disabled{background:#5b4d41;color:#d8ccbf;cursor:not-allowed}
@@ -93,8 +93,6 @@ label{font-weight:700;font-size:14.5px}
    <form id="form">
     <label for="name">お名前</label>
     <input id="name" maxlength="30" autocomplete="name" required>
-    <label for="word">合言葉</label>
-    <input id="word" maxlength="40" autocomplete="off" autocapitalize="none" required>
     <p id="hint">お名前は二重投票を防ぐために使います。主催者だけが確認でき、結果画面には表示されません。</p>
     <button class="go" id="send" disabled>投票する</button>
     <p id="msg" role="status"></p>
@@ -173,7 +171,7 @@ $('q').oninput=$('genre').onchange=drawShops;
 $('form').onsubmit=async e=>{
  e.preventDefault();if(busy||!picks.every(Boolean))return;
  busy=true;$('msg').textContent='';drawTray();
- const vote={name:$('name').value,word:$('word').value,picks:[...picks]};
+ const vote={name:$('name').value,picks:[...picks]};
  try{await api({voter:saved.voter,...vote});voted=true;Object.assign(saved,vote);keep();location.hash='results';}
  catch(x){$('msg').textContent=failText(x);}
  busy=false;drawTray();
@@ -212,7 +210,7 @@ addEventListener('hashchange',route);
   const s=await (await fetch('shops.json')).json();
   shops=s;byId=Object.fromEntries(s.map(x=>[x.id,x]));
   $('genre').innerHTML=`<option value="">すべて（${s.length}店）</option>`+Object.keys(COLORS).map(g=>`<option value="${g}">${g}（${s.filter(x=>x.genre===g).length}）</option>`).join('');
-  if(saved.picks){voted=true;picks=saved.picks.map(p=>byId[p]?p:null);$('name').value=saved.name;$('word').value=saved.word;}
+  if(saved.picks){voted=true;picks=saved.picks.map(p=>byId[p]?p:null);$('name').value=saved.name;}
   if(!API)$('msg').textContent='投票の受付を準備しています。';
   drawShops();drawTray();route();
  }catch(x){$('none').textContent=failText(x);$('none').hidden=false;}
