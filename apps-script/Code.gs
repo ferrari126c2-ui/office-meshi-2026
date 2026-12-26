@@ -40,7 +40,7 @@ function json(value) {
   return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** 集計だけを返します。名前や投票者IDは返しません。 */
+/** 集計と、投票者ごとの名前・投票内容を返します。投票者IDは返しません（票の書き換えに使えるため）。 */
 function doGet() {
   const rows = readVotes(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(VOTES));
   const counts = {};
@@ -48,7 +48,8 @@ function doGet() {
     if (!counts[shop]) counts[shop] = [0, 0, 0];
     counts[shop][i]++;
   }));
-  return json({ voters: rows.length, counts: counts, open: isOpen() });
+  const votes = rows.map(row => ({ name: String(row[1]), picks: [row[2], row[3], row[4]] }));
+  return json({ voters: rows.length, counts: counts, votes: votes, open: isOpen() });
 }
 
 function doPost(e) {
