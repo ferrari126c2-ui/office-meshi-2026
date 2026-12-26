@@ -6,7 +6,7 @@
 const VOTES = '投票';
 const SETTINGS = '設定';
 
-/** 最初に一度だけ実行します。シートを作り、合言葉を自動で決めます。 */
+/** 最初に一度だけ実行します。「投票」と「設定」のシートを作ります。 */
 function setup() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
   if (!book.getSheetByName(VOTES)) {
@@ -15,19 +15,17 @@ function setup() {
     sheet.appendRow(['投票者ID', '名前', '1位', '2位', '3位', '更新日時']);
   }
   if (!book.getSheetByName(SETTINGS)) {
-    const letters = 'abcdefghjkmnpqrstuvwxyz';
-    let word = '';
-    for (let i = 0; i < 6; i++) word += letters[Math.floor(Math.random() * letters.length)];
     const sheet = book.insertSheet(SETTINGS);
     sheet.getRange('B:B').setNumberFormat('@');
-    sheet.appendRow(['合言葉', word]);
     sheet.appendRow(['受付（「締切」にすると投票を止めます）', '受付中']);
   }
 }
 
-function readSettings() {
+/** 「設定」シートの「受付」の行が「受付中」なら true。 */
+function isOpen() {
   const rows = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SETTINGS).getDataRange().getValues();
-  return { word: normalize(rows[0][1]), open: String(rows[1][1]).trim() === '受付中' };
+  const row = rows.find(r => String(r[0]).startsWith('受付'));
+  return !!row && String(row[1]).trim() === '受付中';
 }
 
 function readVotes(sheet) {
@@ -50,7 +48,7 @@ function doGet() {
     if (!counts[shop]) counts[shop] = [0, 0, 0];
     counts[shop][i]++;
   }));
-  return json({ voters: rows.length, counts: counts, open: readSettings().open });
+  return json({ voters: rows.length, counts: counts, open: isOpen() });
 }
 
 function doPost(e) {
@@ -73,9 +71,7 @@ function doPost(e) {
 
 /** 保存できたら空文字、できなければ理由を返します。 */
 function saveVote(data) {
-  const settings = readSettings();
-  if (!settings.open) return '投票は締め切りました。';
-  if (!settings.word || normalize(data.word) !== settings.word) return '合言葉が違います。';
+  if (!isOpen()) return '投票は締め切りました。';
   const name = typeof data.name === 'string' ? data.name.trim() : '';
   if (!normalize(name) || name.length > 30) return 'お名前を30文字以内で入力してください。';
   // 記号で始まる文字列は、シート側で数式として扱われるため受け付けない
